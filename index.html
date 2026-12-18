@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vision Quest: Journey</title><meta name="robots" content="noindex">
+<meta name="description" content="Proof of concept: find an object, watch its film, and arrive in the next room.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0d0f14;color:#fff;font:400 17px/1.5 Jost,Futura,"Trebuchet MS",sans-serif;overflow:hidden;overscroll-behavior:none}
+#stage{position:fixed;inset:0;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas,video{position:absolute;inset:0;width:100%;height:100%;display:block}canvas{cursor:grab;touch-action:none}canvas.drag{cursor:grabbing}
+video{object-fit:cover;opacity:0;pointer-events:none;transition:opacity .3s}video.on{opacity:1}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px}button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.pill{background:rgba(13,15,20,.72);border-radius:99px;padding:8px 18px;font-weight:500}
+#hud{position:absolute;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none;transition:opacity .3s}
+#hud button{pointer-events:auto}#hud>div{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.film #hud,.film #rings{opacity:0}.film #hud button{pointer-events:none}
+#skip{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom))}
+#toast{position:absolute;left:50%;bottom:max(28px,env(safe-area-inset-bottom));transform:translate(-50%,12px);opacity:0;transition:.25s;pointer-events:none;text-align:center;max-width:min(90vw,34em);border-radius:18px}#toast.on{opacity:1;transform:translate(-50%,0)}
+#ring{position:absolute;width:96px;height:96px;margin:-48px 0 0 -48px;border:4px solid #ffd27a;border-radius:50%;pointer-events:none;animation:p 1.1s ease-in-out infinite}#ring.edge{width:44px;height:44px;margin:-22px 0 0 -22px;background:#ffd27a}
+@keyframes p{50%{transform:scale(1.15)}}@media (prefers-reduced-motion:reduce){#ring{animation:none}}
+.card{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:rgba(13,15,20,.5)}
+.card>div{background:#fff;color:#171b26;border-radius:20px;padding:28px 30px;max-width:29em;max-height:92vh;overflow:auto}.card h1,.card h2{margin:0 0 10px;font-size:30px;line-height:1.15;font-weight:600;text-wrap:balance}.card p{margin:0 0 14px}.card small{display:block;margin-top:16px;color:#5b6274;font-size:13px;line-height:1.45}.card a{color:inherit}
+.go{background:#a3121f;color:#fff;border-radius:99px;padding:10px 26px;font-weight:600}.go:disabled{background:#8b8f9b;cursor:default}[hidden]{display:none!important}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script></head>
+<body><div id="stage"><canvas id="gl" tabindex="0" role="img" aria-label="360 degree view of the room. Drag or use the arrow keys to look around."></canvas>
+<video id="v0" playsinline preload="auto" src="media/car.mp4"></video><video id="v1" playsinline preload="auto" src="media/clock.mp4"></video><video id="v2" playsinline preload="auto" src="media/tv.mp4"></video>
+<div id="rings"><div id="ring" hidden></div></div>
+<div id="hud" hidden><span class="pill" id="where" aria-live="polite"></span><div><button class="pill" id="hint">Hint</button><button class="pill" id="snd" aria-pressed="true">Sound on</button></div></div>
+<button class="pill" id="skip" hidden>Skip film</button><div class="pill" id="toast" role="status"></div>
+<div class="card" id="intro"><div><h1>Vision Quest: Journey</h1><p>One object in each room is a way out. Find it, watch its film, and you will arrive somewhere new, with that object in front of you.</p><p>Drag to look around. Tap what you think it is.</p><button class="go" id="go" disabled>Loading</button>
+<small>Proof of concept. Car model: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" rel="noopener">Car Concept</a>, Khronos Group sample assets, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>, recolored and rendered. Other props and surfaces: Poly Haven, CC0.</small></div></div>
+<div class="card" id="done" hidden><div><h2>Back where you started</h2><p>The calendar led to the car, the car's showroom had the clock, the clock led to the barber shop, and its TV brought you home.</p><button class="go" id="again">Go around again</button></div></div>
+</div><script type="module" src="app.js"></script></body></html>
